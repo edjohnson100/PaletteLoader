@@ -1,5 +1,9 @@
 # PaletteLoader
-### Batch import custom colors into Fusion from a CSV file.
+**Version:** 1.2.0
+
+**Author:** Ed Johnson (Making With An EdJ)
+
+**Batch import custom colors into Fusion from a CSV file.**
 
 <img src="PaletteLoaderAppIcon.png" alt="Palette Loader App Icon" width="300">
 
@@ -10,28 +14,38 @@ Creating custom appearances in Fusion one by one is a slow process—especially 
 * **Hex Code Support:** No need to manually calculate RGB values; just paste your Hex codes.
 * **Visual Preview:** Automatically cycles through the imported colors on your active design body for a quick visual check.
 
-### Installation
+---
+## ✨ What's New in v1.2.0
 
-**Windows Users**
-* **Download:** Download the latest installer (`PaletteLoader_Win.exe`) from the Releases section on the right.
-* **Install:** Double-click the installer to run it.
-* **Note:** If Windows protects your PC saying "Unknown Publisher," click **More Info → Run Anyway**.
-* **Restart:** If Fusion is open, restart it to load the new script.
+* **Documentation & Manifest Updates:** Updated Fusion manifest metadata and standardized manual ZIP installation instructions.
 
-**Mac Users**
-* **Download:** Download the latest package (`PaletteLoader_Mac.pkg`) from the Releases section on the right.
-* **Install:** Double-click the package to run the installer.
-* **Note:** If macOS prevents the install, **Right-Click** the file and choose **Open**, then click **Open** again in the dialog box.
-* **Restart:** If Fusion is open, restart it to load the new script.
+*For older release notes, please see the **[CHANGELOG](CHANGELOG.md)**.*
 
-### Verify Installation
-Once installed, PaletteLoader should be available in your Fusion Scripts library.
+## Installation
 
-1. Open Fusion.
-2. Press **Shift+S** to open the **Scripts and Add-Ins** dialog.
-3. Click the **Scripts** tab (Note: This is a Script, not an Add-In).
-4. Find "**PaletteLoader**" in the list.
-5. Click **Run**.
+### Manual Installation Options
+
+This script requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
+
+#### Option 1: Install in the Default Fusion Directory
+1. **Download:** Download the latest release ZIP (`PaletteLoader-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/PaletteLoader/releases/latest) and extract the `PaletteLoader` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [PaletteLoader Main Branch](https://github.com/edjohnson100/PaletteLoader/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `PaletteLoader-main` to `PaletteLoader` — Fusion requires the folder name to match the script name exactly.)*
+2. **Move the Folder:** Move the entire `PaletteLoader` folder into your native Fusion Scripts directory:
+   * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\Scripts`
+     * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
+   * **Mac:** `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/Scripts`
+     * *Note: `~/Library` is hidden by default on macOS as well. In Finder, press `Cmd+Shift+G` (Go to Folder), paste the path above, and press Enter to navigate there directly.*
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Run the Script:** Make sure the **Scripts** filter checkbox is checked. You should see **PaletteLoader** in the list of scripts. Click the **Run** icon to execute the script.
+
+#### Option 2: Install in a Custom Directory
+1. **Download:** Download the latest release ZIP (`PaletteLoader-vX.Y.Z.zip`) from the [Latest Release](https://github.com/edjohnson100/PaletteLoader/releases/latest) and extract the `PaletteLoader` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [PaletteLoader Main Branch](https://github.com/edjohnson100/PaletteLoader/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `PaletteLoader-main` to `PaletteLoader` — Fusion requires the folder name to match the script name exactly.)*
+2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `PaletteLoader` folder inside it.
+3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
+4. **Add the Script:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
+5. **Locate:** Navigate to your custom folder, select the `PaletteLoader` folder, and click **Select Folder**.
+6. **Run the Script:** Make sure the **Scripts** filter checkbox is checked. You should see **PaletteLoader** in the list of scripts. Click the **Run** icon to execute the script.
 
 ### Using PaletteLoader
 
@@ -79,7 +93,7 @@ Thank you for ensuring I maintained healthy circulation by interrupting my deep 
 
 ## Support the Maker (and Lucy!)
 
-I develop these tools to improve my own parametric workflows and love sharing them with the community. If you find LiveUtilities useful and want to say thanks, feel free to **[buy Lucy a dog treat on Ko-fi](https://ko-fi.com/makingwithanedj)**! This is completely optional and supports my Chief Wellness Officer in maintaining mandatory play breaks. Your appreciation and feedback are more than enough.
+I develop these tools to improve my own parametric workflows and love sharing them with the community. If you find PaletteLoader useful and want to say thanks, feel free to **[buy Lucy a dog treat on Ko-fi](https://ko-fi.com/makingwithanedj)**! This is completely optional and supports my Chief Wellness Officer in maintaining mandatory play breaks. Your appreciation and feedback are more than enough.
 
 ***
 
