@@ -24,12 +24,12 @@
 #   R - Red value of the RGBA color for the new color
 #   G - Green value of the RGBA color for the new color
 #   B - Blue value of the RGBA color for the new color
-#   A - Opacity value of the RGBA color for the new color (0 (fully opaque) - 255=(fully transparent)
+#   A - Transparency of the new color (0 = fully opaque, 255 = fully transparent)
 #
 # Format 2 (Short):
 #   CopyColor
 #   NewColorName
-#   Hex (e.g., #FF0000 or FF0000). R,G,B will be calculated. Opacity defaults to 0.
+#   Hex (e.g., #FF0000 or FF0000). R,G,B will be calculated. Transparency defaults to 0.
 # ---------------------------------------------------------------------
 # This version does NOT require a body.
 # If a body exists, it will be used for a color preview.
@@ -115,7 +115,7 @@ def run(context):
                     rgbR = int(textLine[3])
                     rgbG = int(textLine[4])
                     rgbB = int(textLine[5])
-                    rgbA = int(textLine[6])
+                    transparency = int(textLine[6])
                     
                 elif len(textLine) >= 3:
                     # Short format: CopyColor, NewColorName, Hex
@@ -130,7 +130,7 @@ def run(context):
                         continue
                     
                     rgbR, rgbG, rgbB = rgb_tuple
-                    rgbA = 0 # Default to fully opaque
+                    transparency = 0
                 
                 else:
                     # Not enough data
@@ -153,24 +153,23 @@ def run(context):
                 debugPrint(f"Could not find base color '{copyColor}'. Skipping '{newColorName}'.")
                 continue # Skip this color if base color isn't found
 
-            # Copy it to the design, giving it a new name.
+            # Reuse the design appearance on re-import so existing assignments update.
             try:
-                newColor = design.appearances.addByCopy(baseColor, newColorName)
-            except:
-                # This catches if the color already exists in the *design*
-                try:
-                    newColor = design.appearances.itemByName(newColorName)
-                    if not newColor:
-                        debugPrint(f"Could not add or find color: {newColorName}")
-                        continue # Skip if we can't add or find it
-                except:
-                    debugPrint(f"Skipping color {newColorName} due to error.")
-                    continue # Skip on any other error
-                    
+                newColor = apps.itemByName(newColorName)
+                if not newColor:
+                    newColor = apps.addByCopy(baseColor, newColorName)
+            except Exception as e:
+                debugPrint(f"Could not add or find color '{newColorName}': {e}")
+                continue
+            if not newColor:
+                debugPrint(f"Could not add or find color '{newColorName}'.")
+                continue
+
             # Point to the color properties of the new color
             colorProp = adsk.core.ColorProperty.cast(newColor.appearanceProperties.itemByName('Color'))
-            # Apply the new RGBA value (which was set by either format)
-            colorProp.value = adsk.core.Color.create(rgbR,rgbG,rgbB, rgbA)
+            # PaletteLoader CSVs use transparency; Fusion's Color takes opacity.
+            opacity = 255 - transparency
+            colorProp.value = adsk.core.Color.create(rgbR, rgbG, rgbB, opacity)
             
             # --- Add to Favorites ---
             try:
@@ -191,7 +190,7 @@ def run(context):
                     debugPrint(f'Failed to apply {newColorName} to body: {str(e)}')
             # --- End New Section ---
 
-            debugPrint(f"Processed: {newColorName} (R:{rgbR}, G:{rgbG}, B:{rgbB}, A:{rgbA})")
+            debugPrint(f"Processed: {newColorName} (R:{rgbR}, G:{rgbG}, B:{rgbB}, Opacity:{opacity})")
             # -------------------------------------------------------------------------
             # Create the color from the imported data
             # -------------------------------------------------------------------------

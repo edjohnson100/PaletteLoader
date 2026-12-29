@@ -63,14 +63,14 @@ To make things easier, I have included a `resources` folder in this repository c
 **Importing Your Colors**
 1. **Prepare your CSV:** Use the provided Excel template or create a file with the following columns:
     * **Short Format (Recommended):** `BaseMaterialName, NewColorName, HexCode`
-    * **Full Format:** `BaseMaterialName, NewColorName, Hex, R, G, B, Opacity(0-255)`
+    * **Full Format:** `BaseMaterialName, NewColorName, Hex, R, G, B, A`. The `A` column uses `0` for fully opaque and `255` for fully transparent. Short-format imports default to fully opaque.
 2. **Run the Script:** Press **Shift+S**, select **PaletteLoader**, and click **Run**.
 3. **Select File:** A system file dialog will appear. Select one of the sample CSVs (like `BL-BasicPLA.csv`) or your own custom file.
 
 **The Script Logic:**
 * **File Selection:** The standard OS file window asks you to pick your `.csv`.
 * **Processing:** The script reads the file row by row. It looks for the "BaseMaterialName" in your Fusion Appearance Library to use as a template (e.g., "Plastic - Matte (Yellow)").
-* **Creation:** It duplicates that material, renames it to your "NewColorName," and applies the Hex/RGB values.
+* **Creation:** It duplicates that material and applies the Hex/RGB values. If "NewColorName" already exists in the design, it updates that appearance in place.
 * **Preview Mode:** If you have a body in your active component, the script will apply the new color to that body and pause for 0.5 seconds—giving you a slideshow of your new palette!
 
 ### Tech Stack
